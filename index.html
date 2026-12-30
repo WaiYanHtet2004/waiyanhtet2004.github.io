@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wai Yan Htet</title>
+<meta name="description" content="Portfolio of Wai Yan Htet, a developer with an associate degree in computer science who builds web apps and small AI tools.">
+<meta name="theme-color" content="#2438d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232438d6'/%3E%3Cpath d='M6 10l5 13 5-11 5 11 5-13' fill='none' stroke='%23ffd3e2' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hero band">
+  <nav aria-label="Main">
+    <a class="name" href="#top" id="top">Wai Yan Htet</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="intro">
+    <h1>I’m Wai Yan Htet. I build web apps and small AI tools.</h1>
+    <p>Here’s one you can use now. Write a number on the pad, and a neural network I trained will read it.</p>
+  </div>
+
+  <div class="reader">
+    <div class="pad">
+      <canvas id="pad" width="720" height="300" role="img" aria-label="Drawing pad showing a handwritten number. Draw with a mouse, finger or pen."></canvas>
+    </div>
+    <div class="result">
+      <button id="clear" type="button">Clear</button>
+      <p id="label">The model reads</p>
+      <output id="number" for="pad" aria-live="polite">…</output>
+      <ul id="digits"></ul>
+    </div>
+  </div>
+  <p class="note">It runs in your browser, so your drawing isn’t sent anywhere. It only knows the digits 0 to 9.</p>
+</header>
+
+<main>
+  <section class="band" id="projects">
+    <h2>Projects</h2>
+
+    <article class="lead">
+      <img src="images/fridgechef.webp" width="1440" height="1080" alt="FridgeChef recipe page for a spinach omelette, with diet tags, an allergen warning and ingredients.">
+      <div>
+        <h3>FridgeChef</h3>
+        <p>Take a photo of your fridge and get recipes you can cook with what’s in it. An AI model spots the ingredients, you correct the list, and the app ranks recipes by how well they fit.</p>
+        <p>Diet and allergy tags are worked out from each recipe’s ingredients, so they can’t drift out of date. If the AI service is down, recipes are still ranked by what you have.</p>
+        <dl>
+          <div><dt>Recipes</dt><dd>97</dd></div>
+          <div><dt>Ingredients it looks for</dt><dd>126</dd></div>
+        </dl>
+        <p class="tech">Python, Flask, SQLite, OpenRouter</p>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article>
+        <img loading="lazy" src="images/quiz.webp" width="1440" height="1080" alt="Quiz question with the wrong answer marked in red and the right answer in green.">
+        <h3>General Knowledge Quiz</h3>
+        <p>Forty questions with instant feedback and a leaderboard. The server checks every answer, so the browser never sees the right one early. If the server can’t be reached, the game carries on offline.</p>
+        <p class="tech">React, TypeScript, Express, SQLite</p>
+      </article>
+      <article>
+        <img loading="lazy" src="images/tasks.webp" width="1440" height="1080" alt="To-do list with progress bars for work, personal and study tasks.">
+        <h3>My Tasks</h3>
+        <p>A to-do list that sorts itself. Type “read chapter 4” and it goes under Study; “buy groceries” goes under Personal. Progress is tracked for each category.</p>
+        <p class="tech">HTML, CSS, JavaScript</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band night">
+    <article class="lead flip">
+      <img loading="lazy" src="images/urfree.webp" width="1440" height="1080" alt="URFree timer screen reading This will pass, with a ten-minute countdown and a breathing circle.">
+      <div>
+        <h3>URFree</h3>
+        <p>A Chrome extension for adults who want to stop watching porn. It blocks known sites, then helps with the urge itself: a ten-minute timer, a breathing guide and simple things to do instead.</p>
+        <p>Images are checked by a model running inside the browser. There’s no account and no server.</p>
+        <p class="tech">JavaScript, Chrome Manifest V3, TensorFlow.js</p>
+        <h3 class="second">Resist</h3>
+        <p>A related web app, still in development. It offers one small thing to do during an urge, kind words after a setback and a quick way to reach real help. Everything stays on the device.</p>
+        <p class="tech">JavaScript with no framework, Node test runner</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="band">
+    <h2>Smaller builds</h2>
+    <ul class="small">
+      <li><h3>Handwritten Number Recognizer</h3><p>The model at the top of this page. It gets 99.5% of the 10,000 MNIST test digits right, and also runs as a Mac app and a web app.</p><p class="tech">Python, PyTorch, FastAPI, Tkinter</p></li>
+      <li><h3>PDF Summarizer</h3><p>Pulls the most important sentences out of a PDF, at three lengths. It quotes the document and never makes up text.</p><p class="tech">JavaScript, PDF.js, OpenRouter</p></li>
+      <li><h3>Empathy Diary</h3><p>Write about your day and get a kind reply. An AI model picks the best fit from a library of prepared messages.</p><p class="tech">JavaScript, Python, OpenRouter</p></li>
+      <li><h3>Shopping List</h3><p>A simple list saved to a cloud database, so it’s still there when you reload.</p><p class="tech">JavaScript, Supabase</p></li>
+    </ul>
+  </section>
+
+  <section class="band about" id="about">
+    <h2>About</h2>
+    <div>
+      <p class="big">I have an associate degree in computer science, and I learn by building things that work from start to finish.</p>
+      <p>Most of my projects start with an everyday question, like what to cook or how to get through a hard ten minutes. I care about the parts people notice when they’re missing: clear wording, privacy, and an app that still works when a service goes down.</p>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL, HTML, CSS</dd></div>
+        <div><dt>Web</dt><dd>React, Flask, FastAPI, Express, Chrome extensions</dd></div>
+        <div><dt>AI</dt><dd>PyTorch, TensorFlow.js, OpenRouter</dd></div>
+        <div><dt>Data and testing</dt><dd>SQLite, Supabase, pytest, Vitest</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="band contact" id="contact">
+  <h2>Have a project or a job in mind? Email me.</h2>
+  <p class="mail"><a href="mailto:yanw70300@gmail.com">yanw70300@gmail.com</a></p>
+  <p class="links"><button id="copy" type="button">Copy email</button> <a href="https://github.com/WaiYanHtet2004">GitHub</a></p>
+</footer>
+
+<script src="js/recognizer.js" defer></script>
+<script src="js/digit-model.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
